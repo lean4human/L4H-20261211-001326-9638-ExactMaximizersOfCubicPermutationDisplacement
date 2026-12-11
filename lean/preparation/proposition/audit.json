@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The singleton contributes a zero displacement. A two-letter transposition gives opposite signed displacements whose cubes cancel.",
+      "clause": "domain-and-signed-score",
+      "conclusion": "The sum assigns exactly the signed cubic displacement score used by the source to every permutation at the given size.",
+      "definitions": "The original index and image are each one greater than their finite values in Lean. Their difference is preserved. Subtraction is in the integers before cubing.",
+      "dependencies": "The definition uses the finite enumeration of Fin, equivalences, and integer subtraction and exponentiation from Mathlib.",
+      "hypotheses": "The positive size matches the source and the manuscript assumptions. A finite equivalence supplies the bijectivity required of a permutation.",
+      "nonvacuity": "Every size has the identity equivalence, and the finite sum includes every index exactly once.",
+      "quantifiers": "The size ranges over all natural numbers from one onward. The score accepts every equivalence of the finite index type and sums over every index.",
+      "scope_and_credit": "Pain defines the signed displacement in the introduction and specializes it to the cubic case on page six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The candidate range is empty at size one. At size two parameter one specifies the transposition.",
+      "clause": "shift-reverse-and-domain",
+      "conclusion": "The pointwise rule gives the same ascending shifted block and descending final block as the one-line notation.",
+      "definitions": "The first branch adds the shift. The one-based image in the final branch is the size plus one minus the original index. Passing to zero-based indices gives the frozen reversed branch.",
+      "dependencies": "Equation Three supplies the piecewise rule and its one-line expansion. Lean uses natural arithmetic on finite index values.",
+      "hypotheses": "The parameter is at least one and at most half the size rounded down. The quantified candidate clause also enforces these bounds.",
+      "nonvacuity": "From size two, shift one is admissible. The two branches cover disjoint sets of images that together contain every index value.",
+      "quantifiers": "The shape predicate fixes the image of every index for a natural parameter and a permutation at the same size.",
+      "scope_and_credit": "Pain gives the family on page six. The fixed Trureturing file uses the same pointwise shape on zero-based indices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the quotient vanishes. At size two the remaining length is one and its square minus one vanishes.",
+      "clause": "closed-maximum",
+      "conclusion": "An equality witness and the universal upper bound identify the displayed integer as the global maximum.",
+      "definitions": "Natural division floors the size plus two divided by four. The remaining length is the size minus that quotient. The claimed maximum is their product times the square of the remaining length minus one.",
+      "dependencies": "Equation Four supplies individual candidate scores as a sum. The team result supplies family attainment from size two onward. The closed value remains a formal proof obligation.",
+      "hypotheses": "Positivity is the only size restriction. The universal upper bound ranges over the whole symmetric group.",
+      "nonvacuity": "The symmetric group has an identity, and the existence clause requires a permutation attaining the precise integer value.",
+      "quantifiers": "For each positive size the target requires one attaining permutation and an upper bound valid for every permutation of that size.",
+      "scope_and_credit": "Pain requests an explicit finite value on page six. The expression with the floored parameter is the proposed answer in this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one no parameter satisfies admissibility. At size two parameter one gives a witness. Weak inequalities allow tied adjacent shifts at sizes six and ten.",
+      "clause": "optimal-parameter-iff",
+      "conclusion": "The forward implication requires both inequalities for any attaining candidate. The reverse implication requires a candidate of that parameter to exist and attain the global value.",
+      "definitions": "The predicate on the right conjoins the admissible range with two weak inequalities. The pointwise rule uniquely fixes each admissible candidate.",
+      "dependencies": "Lean lines nine and ten give the right-hand predicate. Equation Four provides the individual scores for the discrete comparison that leads to the proposed inequalities.",
+      "hypotheses": "The parameter is at least one and at most the natural quotient of the size by two. The ambient size is positive.",
+      "nonvacuity": "For size at least two the selected quotient is admissible and satisfies both inequalities. The target requires a candidate of that parameter attaining the value.",
+      "quantifiers": "The biconditional ranges over all natural parameters. Its attaining side quantifies a permutation of the prescribed shape, and both sides require admissibility.",
+      "scope_and_credit": "This clause supplies the exact parameter portion of Pain’s request for all maximizing permutations. The inequalities belong to the proposed answer.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first disjunct covers sizes one and two. At larger sizes the family branch allows more than one maximizer when shifts tie.",
+      "clause": "all-maximizers-iff",
+      "conclusion": "At size at least three, a permutation attains the maximum exactly when it has the candidate shape for some parameter satisfying both inequalities.",
+      "definitions": "A maximizer has score equal to the attained upper bound. The family branch combines the exact parameter predicate with the shift-and-reverse shape.",
+      "dependencies": "The fixed team theorem gives the necessary shape and a weaker parameter bound. The additional exact criterion is required for the full classification.",
+      "hypotheses": "From size three onward the small-size disjunct is unavailable. Competing permutations still range over the entire symmetric group.",
+      "nonvacuity": "The attainment clause provides a maximizer at every positive size. From size three onward that witness must have an optimal parameter.",
+      "quantifiers": "Every permutation at the given size is tested. The family branch quantifies a natural parameter with the exact optimality property.",
+      "scope_and_credit": "Pain asks for all maximizing permutations on page six. The team supplies their necessary shape and this registration states the precise classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The singleton has one permutation and no admissible shift. The two-letter set has the identity and the transposition, both with score zero.",
+      "clause": "small-positive-sizes",
+      "conclusion": "Every permutation at either small size is required to have the maximum score. The formula specifies that score as zero.",
+      "definitions": "The size disjunct means size one or two under the positivity guard. The integer formula on lines eleven through thirteen is zero in both cases.",
+      "dependencies": "Table One gives the same boundary values. Lean lines eleven through thirteen and the final disjunct together state these boundary cases.",
+      "hypotheses": "The outer guard requires a positive size. The small cases use the same signed score and full permutation domain.",
+      "nonvacuity": "Both small groups have an identity, and at size two the transposition also satisfies the candidate test with parameter one.",
+      "quantifiers": "All permutations of each of the two smallest positive sizes fall within the final biconditional.",
+      "scope_and_credit": "Pain records the small cases in Table One on page seven. The frozen proposition includes them in the answer for all positive sizes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "5e7a197763a32e899229ba518dd7c2b9645d90c43f62f473f958e28bc9b946b4",
+  "repository": "lean4human/L4H-20261211-001326-9638-ExactMaximizersOfCubicPermutationDisplacement",
+  "reviewer_operation": "site-review-TDgzWVuJ-f9n3UGTMUfvgV8BGVLlukNmS0a1s9EFaOM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The page six source explicitly requests every maximizing permutation and a closed value for every positive size. The frozen manuscript fixes the signed score, the family and its parameter domain, the closed value, both exact inequalities, the classification, and the small-size cases. Lean expresses these obligations with a common integer score, attainment, an upper bound over all permutations, and two biconditionals. Equation Three gives the family, Equation Four gives its individual scores, and Table One illustrates small sizes. The distinct family-attainment claim on page seven has its own target. The closed value and tied parameter criterion are proposed answers to the page six question.",
+  "source_digest": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a",
+  "target_id": "proposition"
+}
