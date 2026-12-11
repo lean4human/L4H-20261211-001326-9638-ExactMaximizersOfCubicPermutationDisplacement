@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each integer $n\\ge 1$, let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ and define\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^3.$$",
+      "id": "domain-and-signed-score",
+      "lean_fragment": "  ∀ n : ℕ, 1 ≤ n →\n    let score := fun p : Equiv.Perm (Fin n) =>\n      Finset.sum Finset.univ (fun i : Fin n => ((i.val : ℤ) - ((p i).val : ℤ)) ^ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation with one-line notation $(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1)$.",
+      "id": "shift-reverse-and-domain",
+      "lean_fragment": "    let shiftReverse := fun (s : ℕ) (p : Equiv.Perm (Fin n)) =>\n      ∀ i : Fin n, (p i).val = if i.val < n - s then i.val + s else n - 1 - i.val\n    let optimalParameter := fun s : ℕ =>\n      1 ≤ s ∧ s ≤ n / 2 ∧ n ≤ 4 * s + 2 ∧ 4 * s ≤ n + 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Determine every maximizing permutation and give a closed formula for the maximum. The Lean target states the following exact answer. Put $t_n=\\lfloor(n+2)/4\\rfloor$ and $m_n=n-t_n$. Then\n$$\\max_{\\sigma\\in S_n}F_{3,n}(\\sigma)=t_n m_n(m_n^2-1).$$",
+      "id": "closed-maximum",
+      "lean_fragment": "    let t : ℕ := (n + 2) / 4\n    let m : ℤ := (n : ℤ) - (t : ℤ)\n    let maximum : ℤ := (t : ℤ) * m * (m ^ 2 - 1)\n    (∃ p : Equiv.Perm (Fin n), score p = maximum) ∧\n      (∀ p : Equiv.Perm (Fin n), score p ≤ maximum) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every admissible $s$, the permutation $\\sigma_{n,s}$ attains this maximum if and only if $n\\le 4s+2$ and $4s\\le n+2$.",
+      "id": "optimal-parameter-iff",
+      "lean_fragment": "      (∀ s : ℕ,\n        (1 ≤ s ∧ s ≤ n / 2 ∧\n          ∃ p : Equiv.Perm (Fin n), shiftReverse s p ∧ score p = maximum) ↔\n        optimalParameter s) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n\\ge 3$, the permutations indexed by these parameters are all the maximizers.",
+      "id": "all-maximizers-iff",
+      "lean_fragment": "      (∀ p : Equiv.Perm (Fin n),\n        score p = maximum ↔ n ≤ 2 ∨ ∃ s : ℕ, optimalParameter s ∧ shiftReverse s p)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $n=1$ or $n=2$, every permutation is a maximizer and the maximum is zero.",
+      "id": "small-positive-sizes",
+      "lean_fragment": "      (∀ p : Equiv.Perm (Fin n),\n        score p = maximum ↔ n ≤ 2 ∨ ∃ s : ℕ, optimalParameter s ∧ shiftReverse s p)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-86a569d583fbbcbf8a059de4582736f25a3bbe14",
+  "reading": {
+    "en": {
+      "contribution": "The target gives a closed formula for the maximum and requires both an attaining permutation and a universal upper bound. It specifies exactly which shifts are optimal and classifies every maximizing permutation, including the two smallest sizes.",
+      "credit": "Jean-Christophe Pain posed the exact finite question in Section 3.1 and supplied the candidate family and its scores. The Trureturing team proved family attainment and the necessary shape of every maximizer from size three onward. The closed value and exact parameter test are the proposed answer in this registration.",
+      "motivation": "Pain asks for the maximum of the signed cubic displacement at every positive size and for all the permutations attaining it, including ties between distinct shifts.",
+      "statement": "For each integer $n\\ge 1$, let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ and define\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^3.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation with one-line notation $(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1)$.\n\nDetermine every maximizing permutation and give a closed formula for the maximum. The Lean target states the following exact answer. Put $t_n=\\lfloor(n+2)/4\\rfloor$ and $m_n=n-t_n$. Then\n$$\\max_{\\sigma\\in S_n}F_{3,n}(\\sigma)=t_n m_n(m_n^2-1).$$\nFor every admissible $s$, the permutation $\\sigma_{n,s}$ attains this maximum if and only if $n\\le 4s+2$ and $4s\\le n+2$. For $n\\ge 3$, the permutations indexed by these parameters are all the maximizers. For $n=1$ or $n=2$, every permutation is a maximizer and the maximum is zero.",
+      "title": "Exact maximizers and maximum of signed cubic permutation displacement"
+    },
+    "zh": {
+      "contribution": "目标给出最大值闭式，并要求有排列达到该值以及所有排列的得分都不超过它。目标还给出平移参数最优的充要判据，并分类所有最优排列，包括最小的两个规模。",
+      "credit": "Jean-Christophe Pain 在论文第三节第一小节提出有限规模的精确求解问题，给出候选排列族和各候选的得分。Trureturing 团队证明候选族可以达到全局最大值，并给出规模至少为三时全体最优排列的必要形状。最大值闭式与最优参数判据是此次登记的拟证答案。",
+      "motivation": "Jean-Christophe Pain 要求对每个正整数规模确定有符号位移立方和的最大值，并找出所有取到该值的排列，其中包括多个平移参数并列最优的情况。",
+      "statement": "对每个整数 $n\\ge 1$，令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，并定义\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^3.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，令 $\\sigma_{n,s}$ 为单行记号是 $(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1)$ 的排列。\n\n求出所有达到最大值的排列，并给出最大值的闭式。Lean 目标陈述以下精确答案。令 $t_n=\\lfloor(n+2)/4\\rfloor$，$m_n=n-t_n$，则\n$$\\max_{\\sigma\\in S_n}F_{3,n}(\\sigma)=t_n m_n(m_n^2-1).$$\n对每个允许的参数 $s$，排列 $\\sigma_{n,s}$ 达到最大值当且仅当 $n\\le 4s+2$ 且 $4s\\le n+2$。当 $n\\ge 3$ 时，这些参数给出全部最优排列。当 $n=1$ 或 $n=2$ 时，每个排列都达到最大值，最大值为零。",
+      "title": "排列有符号立方位移的全部最优排列与最大值"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-001326-9638-ExactMaximizersOfCubicPermutationDisplacement",
+  "review_scope": {
+    "boundary_cases": "At size one the identity has score zero and the admissible range is empty. At size two both permutations score zero and parameter one is optimal. Inclusive inequalities retain the adjacent ties at sizes six and ten.",
+    "correspondence": {
+      "conclusion": "The proposed value is attained and bounds every score above. An admissible candidate attains it exactly when both inclusive parameter inequalities hold. Every permutation at size one or two is optimal, and at larger sizes the precisely specified candidates exhaust the maximizers.",
+      "correspondence": "Changing from one-based to zero-based indices preserves every signed difference. Natural division implements floors. The equality witness and universal inequality identify the maximum, and the two biconditionals encode the exact parameter criterion and the full classification.",
+      "definitions": "The score sums signed integer cubes of index minus image over all indices. Equation Three shifts the initial block by its parameter and reverses the final block. Subtracting one from each index and image gives the frozen zero-based definitions.",
+      "hypotheses": "The size is positive and permutations range over all bijections on the indicated set. A candidate parameter is integral, at least one and at most half the size rounded down.",
+      "reviewer": "site-review-TDgzWVuJ-f9n3UGTMUfvgV8BGVLlukNmS0a1s9EFaOM",
+      "scope": "The finite cubic question on page six has its own formulation. Page seven separately asks about family attainment, and pages seven and eight give asymptotic estimates. The fixed Trureturing declaration contributes family attainment and necessary shape to the exact finite question.",
+      "source_statement": "In the paragraph before Equation Three on page six, Jean-Christophe Pain asks to determine the maximizing permutations and give a simple explicit expression for the maximum at every size."
+    },
+    "dependencies": "The target imports Mathlib for finite types, equivalences, sums, and integer arithmetic. Equation Four gives the candidate score as a sum. The fixed Trureturing result gives family attainment and necessary shape. Exact evaluation and parameter optimization remain formal proof obligations.",
+    "domains": "The size and admissible parameter can be represented as naturals because they are positive. Permutations are equivalences on a finite initial segment. Displacements, scores, and the closed maximum are integers.",
+    "nonvacuity": "The identity is a permutation at each positive size. From size two the candidate range contains parameter one, and the candidate blocks cover the index set bijectively. An attaining permutation is an explicit proof obligation.",
+    "preparer": "site-publication-86a569d583fbbcbf8a059de4582736f25a3bbe14",
+    "reviewer": "site-review-TDgzWVuJ-f9n3UGTMUfvgV8BGVLlukNmS0a1s9EFaOM",
+    "source_sha256": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a",
+    "target_digest": "bc80819cc13a5b9574adc74ae69233e1cbf40cead7a233ba7ee6a22b2b7d93d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Jean-Christophe Pain"
+    ],
+    "locator": "Section 3.1, page 6, the paragraph immediately before equation (3). Equations (3) and (4) on page 6 and Table 1 on page 7 supply the definitions and examples.",
+    "path": "README.md",
+    "prior_credit": "Jean-Christophe Pain posed the finite determination problem and supplied the family and the candidate sum. The Trureturing team established global attainment within the family and the necessary shape of every maximizer on at least three letters. The exact parameter inequalities and closed value formula in this registration were derived for this submission.",
+    "revision": "86a569d583fbbcbf8a059de4582736f25a3bbe14",
+    "sha256": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a"
+  },
+  "source_digest": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a",
+  "sources": {
+    "README.md": {
+      "sha256": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    let score := fun p : Equiv.Perm (Fin n) =>\n      Finset.sum Finset.univ (fun i : Fin n => ((i.val : ℤ) - ((p i).val : ℤ)) ^ 3)\n    let shiftReverse := fun (s : ℕ) (p : Equiv.Perm (Fin n)) =>\n      ∀ i : Fin n, (p i).val = if i.val < n - s then i.val + s else n - 1 - i.val\n    let optimalParameter := fun s : ℕ =>\n      1 ≤ s ∧ s ≤ n / 2 ∧ n ≤ 4 * s + 2 ∧ 4 * s ≤ n + 2\n    let t : ℕ := (n + 2) / 4\n    let m : ℤ := (n : ℤ) - (t : ℤ)\n    let maximum : ℤ := (t : ℤ) * m * (m ^ 2 - 1)\n    (∃ p : Equiv.Perm (Fin n), score p = maximum) ∧\n      (∀ p : Equiv.Perm (Fin n), score p ≤ maximum) ∧\n      (∀ s : ℕ,\n        (1 ≤ s ∧ s ≤ n / 2 ∧\n          ∃ p : Equiv.Perm (Fin n), shiftReverse s p ∧ score p = maximum) ↔\n        optimalParameter s) ∧\n      (∀ p : Equiv.Perm (Fin n),\n        score p = maximum ↔ n ≤ 2 ∨ ∃ s : ℕ, optimalParameter s ∧ shiftReverse s p)\n",
+    "state": "preparing",
+    "target_digest": "bc80819cc13a5b9574adc74ae69233e1cbf40cead7a233ba7ee6a22b2b7d93d8"
+  },
+  "target_id": "proposition"
+}
