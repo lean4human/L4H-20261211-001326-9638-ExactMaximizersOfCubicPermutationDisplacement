@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-001326-9638-ExactMaximizersOfCubicPermutationDisplacement",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each integer $n\\ge 1$, let $S_n$ be the set of permutations of $\\{1,\\ldots,n\\}$ and define\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^3.$$\nFor an integer $s$ with $1\\le s\\le\\lfloor n/2\\rfloor$, let $\\sigma_{n,s}$ be the permutation with one-line notation $(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1)$.\n\nDetermine every maximizing permutation and give a closed formula for the maximum. The Lean target states the following exact answer. Put $t_n=\\lfloor(n+2)/4\\rfloor$ and $m_n=n-t_n$. Then\n$$\\max_{\\sigma\\in S_n}F_{3,n}(\\sigma)=t_n m_n(m_n^2-1).$$\nFor every admissible $s$, the permutation $\\sigma_{n,s}$ attains this maximum if and only if $n\\le 4s+2$ and $4s\\le n+2$. For $n\\ge 3$, the permutations indexed by these parameters are all the maximizers. For $n=1$ or $n=2$, every permutation is a maximizer and the maximum is zero.",
+          "title": "Exact maximizers and maximum of signed cubic permutation displacement",
+          "value": "The exact answer identifies every tied optimal parameter and provides the cubic maximum at each size without a search over permutations or parameters."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 1$，令 $S_n$ 为 $\\{1,\\ldots,n\\}$ 的全体排列，并定义\n$$F_{3,n}(\\sigma)=\\sum_{k=1}^{n}(k-\\sigma(k))^3.$$\n对满足 $1\\le s\\le\\lfloor n/2\\rfloor$ 的整数 $s$，令 $\\sigma_{n,s}$ 为单行记号是 $(s+1,s+2,\\ldots,n,s,s-1,\\ldots,1)$ 的排列。\n\n求出所有达到最大值的排列，并给出最大值的闭式。Lean 目标陈述以下精确答案。令 $t_n=\\lfloor(n+2)/4\\rfloor$，$m_n=n-t_n$，则\n$$\\max_{\\sigma\\in S_n}F_{3,n}(\\sigma)=t_n m_n(m_n^2-1).$$\n对每个允许的参数 $s$，排列 $\\sigma_{n,s}$ 达到最大值当且仅当 $n\\le 4s+2$ 且 $4s\\le n+2$。当 $n\\ge 3$ 时，这些参数给出全部最优排列。当 $n=1$ 或 $n=2$ 时，每个排列都达到最大值，最大值为零。",
+          "title": "排列有符号立方位移的全部最优排列与最大值",
+          "value": "精确答案识别所有并列最优参数，并给出各个规模的三次位移最大值，无需遍历排列或参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Jean-Christophe Pain"
+        ],
+        "locator": "Section 3.1, page 6, the paragraph immediately before equation (3). Equations (3) and (4) on page 6 and Table 1 on page 7 supply the definitions and examples.",
+        "path": "README.md",
+        "prior_credit": "Jean-Christophe Pain posed the finite determination problem and supplied the family and the candidate sum. The Trureturing team established global attainment within the family and the necessary shape of every maximizer on at least three letters. The exact parameter inequalities and closed value formula in this registration were derived for this submission.",
+        "revision": "86a569d583fbbcbf8a059de4582736f25a3bbe14",
+        "sha256": "d48f92377cd52aa8175c42e973259766532b8602f6e55d9d502209389184148a"
+      },
+      "state": "preparing",
+      "target_digest": "bc80819cc13a5b9574adc74ae69233e1cbf40cead7a233ba7ee6a22b2b7d93d8"
+    }
+  }
 }
